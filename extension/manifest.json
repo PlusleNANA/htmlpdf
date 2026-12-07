@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Screen to PDF",
+  "version": "1.0",
+  "description": "画面表示レイアウト（screenメディア）のままワンクリックでPDF保存します",
+  "permissions": [
+    "debugger",
+    "downloads",
+    "activeTab"
+  ],
+  "action": {
+    "default_title": "現在の画面構成のままPDF保存"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
