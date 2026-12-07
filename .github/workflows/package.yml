@@ -1,0 +1,24 @@
+name: Package Chrome Extension
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-zip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create extension zip
+        run: |
+          cd extension
+          zip -r ../screen-to-pdf.zip ./*
+
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: screen-to-pdf-extension
+          path: screen-to-pdf.zip
